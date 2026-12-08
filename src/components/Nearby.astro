@@ -11,7 +11,7 @@ const en = locale === "en";
 const index = "/sekitar";
 const label = en ? "Places to visit around Pontianak" : "Tempat wisata sekitar Pontianak";
 const media = place?.media;
-const englishArea = (area: string) => area.replace(/Kabupaten ([^,]+)/g, "$1 Regency").replace(/Pontianak Utara/g, "North Pontianak").replace(/Pontianak Timur/g, "East Pontianak").replace(/Pontianak Selatan/g, "South Pontianak").replace(/Pontianak Tenggara/g, "Southeast Pontianak").replace(/Pontianak Kota/g, "Pontianak City").replace(/Kawasan Universitas Tanjungpura/g, "Tanjungpura University area").replace(/Kompleks Perkampungan Budaya/g, "Cultural Village Complex").replace(/Desa Bumbun/g, "Bumbun Village").replace(/Desa Pasir/g, "Pasir Village");
+const englishArea = (area: string) => area.replace(/Kabupaten ([^,]+)/g, "$1 Regency").replace(/Pontianak Utara/g, "North Pontianak").replace(/Pontianak Timur/g, "East Pontianak").replace(/Pontianak Selatan/g, "South Pontianak").replace(/Pontianak Tenggara/g, "Southeast Pontianak").replace(/Pontianak Kota/g, "Pontianak Kota district").replace(/Kawasan Universitas Tanjungpura/g, "Tanjungpura University area").replace(/Kompleks Perkampungan Budaya/g, "Cultural Village Complex").replace(/Desa Bumbun/g, "Bumbun Village").replace(/Desa Pasir/g, "Pasir Village");
 const displayArea = place ? (en ? englishArea(place.area) : place.area) : undefined;
 const description = place?.[locale] ?? (en ? "Plan stops in Pontianak, Kubu Raya and Mempawah from the Equator Monument." : "Rencanakan kunjungan ke Pontianak, Kubu Raya dan Mempawah dari Tugu Khatulistiwa.");
 ---
