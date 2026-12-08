@@ -67,6 +67,14 @@ const faqLd = {
         <p>{s.body}</p>
       </section>
     ))}
+    <section>
+      <h2>{locale === "en" ? "Visitor information" : "Informasi kunjungan"}</h2>
+      <p>{locale === "en" ? "Site management: Pontianak City Government, as documented in the 2022 land-use agreement." : "Pengelola kawasan: Pemerintah Kota Pontianak, sebagaimana tercatat dalam perjanjian pinjam pakai lahan tahun 2022."} <a href="https://pontianak.go.id/pontianak-hari-ini/berita/Pemkot-Revitalisasi-Kawasan-Tugu-Khatulistiwa">{locale === "en" ? "City announcement" : "Pengumuman Pemkot"}</a></p>
+      <p>Jalan Khatulistiwa, Batu Layang, Pontianak Utara, Kalimantan Barat 78244</p>
+      <p>{locale === "en" ? "From central Pontianak, head to Batu Layang in North Pontianak and use the monument pin when booking a ride." : "Dari pusat Pontianak, arahkan perjalanan ke Batu Layang di Pontianak Utara dan gunakan pin tugu saat memesan kendaraan."}</p>
+      <p><a href="https://maps.app.goo.gl/D3JkJPVsLY13MFNv8">{locale === "en" ? "Google Maps directions and reviews" : "Rute dan ulasan di Google Maps"}</a> · {locale === "en" ? "Snapshot: 4.5 out of 5 from 9,444 reviews, 19 October 2026" : "Data 19 Oktober 2026: 4,5 dari 5 berdasarkan 9.444 ulasan"}</p>
+      <p><a href={localizedPath("/sekitar", locale)}>{locale === "en" ? "Explore nearby places" : "Jelajahi tempat wisata sekitar"}</a></p>
+    </section>
     <section class="guide-faq">
       <h2>{locale === "en" ? "Frequently asked questions" : "Pertanyaan umum"}</h2>
       <div class="faq-list">

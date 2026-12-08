@@ -10,9 +10,10 @@ interface Props {
   locale?: Locale;
   /** Base (id) path used for canonical + hreflang, e.g. "/" or "/sejarah". */
   path?: string;
+  image?: string | null;
 }
 
-const { title, description, locale = defaultLocale, path = "/" } = Astro.props;
+const { title, description, locale = defaultLocale, path = "/", image = heroImage } = Astro.props;
 const canonical = site ? new URL(localizedPath(path, locale), site).toString() : undefined;
 const alternates = site ? hreflangAlternates(path, site) : [];
 const ogLocale = locale === "en" ? "en_US" : "id_ID";
@@ -57,8 +58,8 @@ const legal = {
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={site ? new URL(heroImage, site).toString() : heroImage} />
-    <meta property="og:image:alt" content="Tugu Khatulistiwa (Equator Monument) in Pontianak, Indonesia" />
+    {image && <meta property="og:image" content={site ? new URL(image, site).toString() : image} />}
+    {image === heroImage && <meta property="og:image:alt" content="Tugu Khatulistiwa (Equator Monument) in Pontianak, Indonesia" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
