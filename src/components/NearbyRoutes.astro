@@ -1,0 +1,45 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { localizedPath, type Locale } from "../i18n";
+import { places } from "../nearby";
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === "en";
+const path = "/sekitar/rute-setengah-hari";
+const title = en ? "Three half-day itineraries around Pontianak" : "Tiga rute setengah hari di sekitar Pontianak";
+const description = en ? "Walk the old town, explore the Kapuas estuary or spend a half-day on the Mempawah coast. Each route has its own starting point." : "Jelajahi kota lama, muara Kapuas atau pesisir Mempawah dalam setengah hari. Tiap rute memiliki titik awal sendiri.";
+const routes = [
+  {
+    title: en ? "Old Pontianak on foot" : "Jalan kaki di Pontianak lama",
+    plan: en ? "Start the morning at Kadariah Palace in Dalam Bugis. Use local lanes to reach the Jami Mosque outside prayer time, then follow public access into Kampung Beting. Finish on the east bank and arrange pickup from the road." : "Mulai pagi di Istana Kadariah, Dalam Bugis. Ikuti jalan kampung menuju Masjid Jami’ di luar waktu salat, lalu gunakan akses umum ke Kampung Beting. Akhiri di tepi timur dan pesan kendaraan dari jalan yang dapat dilalui mobil.",
+    stops: ["istana-kadariah", "masjid-jami", "kampung-beting"],
+  },
+  {
+    title: en ? "Kapuas estuary and fishing village" : "Muara Kapuas dan kampung nelayan",
+    plan: en ? "Start at Sungai Kakap and check the boat departure and return with the village operator. If the boat trip is unavailable, stay on land and use Jeruju Besar as your second stop. Visit Telok Berdiri on a separate outing when you want more time on the mangrove trail." : "Mulai di Sungai Kakap dan konfirmasi keberangkatan serta kepulangan kapal dengan pengelola desa. Jika susur sungai tidak tersedia, lanjutkan lewat darat ke Jeruju Besar. Jadwalkan Telok Berdiri pada kunjungan terpisah bila ingin lebih lama di jalur mangrove.",
+    stops: ["sungai-kakap", "jeruju-besar"],
+    optional: "telok-berdiri",
+  },
+  {
+    title: en ? "Mempawah coast and palace" : "Pesisir dan keraton Mempawah",
+    plan: en ? "Allow a half-day from Mempawah itself. Start at the Mangrove Park in Desa Pasir and check trail access at arrival. Continue by road to Amantubillah Palace in Pulau Pedalaman. Ask about access to Kota Batu before adding the fort site. The Temajo crossing needs its own outing." : "Sisihkan setengah hari mulai dari Mempawah. Mulai di Mangrove Park, Desa Pasir, dan cek akses jalur saat tiba. Lanjutkan lewat darat ke Istana Amantubillah di Pulau Pedalaman. Tanyakan akses ke Kota Batu sebelum menambah situs benteng. Penyeberangan ke Temajo memerlukan rencana terpisah.",
+    stops: ["mempawah-mangrove-park", "istana-amantubillah", "benteng-kota-batu"],
+    optional: "pulau-temajo",
+  },
+];
+const findPlace = (slug: string) => places.find(place => place.slug === slug)!;
+---
+<SiteLayout {title} {description} {locale} {path} image={null}>
+  <article class="policy-page prose-page">
+    <p><a class="text-link" href={localizedPath("/sekitar", locale)}>{en ? "Nearby places" : "Tempat wisata sekitar"}</a></p>
+    <h1>{title}</h1>
+    <p class="policy-lede">{description}</p>
+    {routes.map(route => (
+      <section>
+        <h2>{route.title}</h2>
+        <p>{route.plan}</p>
+        <ol>{route.stops.map(findPlace).map(place => <li><a href={localizedPath(place.path, locale)}>{place.name}</a> · <a href={place.map}>{en ? "Map" : "Peta"}</a></li>)}</ol>
+        {route.optional && <p><a href={localizedPath(findPlace(route.optional).path, locale)}>{findPlace(route.optional).name}</a></p>}
+      </section>
+    ))}
+  </article>
+</SiteLayout>

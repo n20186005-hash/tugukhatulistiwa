@@ -10,14 +10,15 @@ const { locale, place } = Astro.props;
 const en = locale === "en";
 const index = "/sekitar";
 const label = en ? "Places to visit around Pontianak" : "Tempat wisata sekitar Pontianak";
-const isPhoto = place?.photo?.startsWith("https://www.mempawahtourism.");
+const media = place?.media;
 const description = place?.[locale] ?? (en ? "Plan stops in Pontianak, Kubu Raya and Mempawah from the Equator Monument." : "Rencanakan kunjungan ke Pontianak, Kubu Raya dan Mempawah dari Tugu Khatulistiwa.");
 ---
-<SiteLayout title={place ? `${place.name} – ${en ? "Visitor guide" : "Panduan kunjungan"} | Tugu Khatulistiwa` : label} description={description} locale={locale} path={place?.path ?? index} image={isPhoto ? place?.photo : null}>
+<SiteLayout title={place ? `${place.name} – ${en ? "Visitor guide" : "Panduan kunjungan"} | Tugu Khatulistiwa` : label} description={description} locale={locale} path={place?.path ?? index} image={media?.image ?? null}>
   <article class="policy-page prose-page">
     <p><a class="text-link" href={localizedPath(place ? index : "/", locale)}>{place ? label : en ? "Equator Monument" : "Tugu Khatulistiwa"}</a></p>
     <h1>{place?.name ?? label}</h1>
     <p class="policy-lede">{description}</p>
+    <p><a class="text-link" href={localizedPath("/sekitar/rute-setengah-hari", locale)}>{en ? "Half-day itineraries" : "Rute setengah hari"}</a></p>
     {place ? (
       <>
         <section>
@@ -28,12 +29,12 @@ const description = place?.[locale] ?? (en ? "Plan stops in Pontianak, Kubu Raya
             <dt>{en ? "Hours and admission" : "Jam buka dan tiket"}</dt>
             <dd>{en ? "Check current access and charges before setting out." : "Cek akses dan biaya kunjungan sebelum berangkat."} <a href={place.source}>{en ? "Visitor information source" : "Sumber informasi pengunjung"}</a></dd>
           </dl>
-          {isPhoto ? <figure><img src={place.photo} alt={place.name} loading="lazy" decoding="async" /><figcaption><a href={place.source}>Mempawah Tourism</a></figcaption></figure> : place.photo && <p><a href={place.photo}>{en ? "Site photograph on Wikimedia Commons" : "Foto lokasi di Wikimedia Commons"}</a></p>}
+          {media ? <figure><img src={media.image} alt={place.name} loading="lazy" decoding="async" /><figcaption><a href={media.source}>{media.credit}</a></figcaption></figure> : place.photo && <p><a href={place.photo}>{en ? "Site photograph on Wikimedia Commons" : "Foto lokasi di Wikimedia Commons"}</a></p>}
         </section>
         <section>
           <h2>{en ? "Getting there" : "Cara menuju lokasi"}</h2>
           <p>{en ? `From the Equator Monument, set your destination to ${place.name} in ${place.area}.` : `Dari Tugu Khatulistiwa, atur tujuan ke ${place.name} di ${place.area}.`}</p>
-          <p><a class="text-link" href={place.map}>{en ? "Open the location in Google Maps" : "Buka lokasi di Google Maps"}</a></p>
+          <p><a class="text-link" href={place.map}>{place.pin ? (en ? "Open the mapped pin" : "Buka pin lokasi") : (en ? "Find this place on Google Maps" : "Cari lokasi ini di Google Maps")}</a></p>
           <p><a href={place.map}>{en ? "See visitor reviews on Maps" : "Lihat ulasan pengunjung di Maps"}</a></p>
         </section>
         <section>

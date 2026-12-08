@@ -1,3 +1,5 @@
+import { additionalPhotos, placePins } from "./nearby-media";
+
 const city = "https://disporapar.pontianak.go.id/pariwisata";
 const heritage = city + "?pariwisata_category_id=2";
 const river = city + "?page=2";
@@ -35,8 +37,12 @@ export const places = [
   ["masjid-agung-al-falah","Masjid Agung Al Falah","Mempawah","Gabungkan kunjungan arsitektur masjid dengan Rumah Budaya Melayu di seberang. Lihat bangunan dari halaman dan sesuaikan waktu dengan jadwal ibadah.","Pair a look at the mosque architecture with the Malay Cultural House across the road. View the building from the grounds and plan around prayer times.",mempawah + "/pesona/budaya/124/detil",photos + "img-jbgWgq.jpg"],
   ["goa-maria-anjungan","Goa Maria Anjungan","Anjungan, Kabupaten Mempawah","Singgah untuk berdoa atau berjalan tenang di tempat ziarah. Ikuti jalur pengunjung dan beri ruang kepada rombongan yang sedang beribadah.","Stop for prayer or a quiet walk at this pilgrimage site. Stay on visitor paths and give space to groups at worship.",mempawah + "/pesona/budaya/159/detil",photos + "img-wCtQAF.jpg"],
   ["dmangrove-water-park","D’Mangrove Water Park","Kabupaten Mempawah","Rencanakan lokasi ini sebagai tujuan bermain air keluarga. Cek peraturan kolam dan pembelian tiket sebelum berangkat, terutama untuk anak-anak.","Plan this as a family water-play stop. Check pool rules and admission before leaving, especially when travelling with children.","https://mempawahkab.go.id/detail/pj-bupati-ismail-resmikan-dmangrove-water-park-dan-bandar-resort"],
+  ["benteng-kota-batu","Situs Benteng Kota Batu","Pulau Pedalaman, Mempawah","Tambahkan situs benteng ke kunjungan sejarah di Pulau Pedalaman. Mulai di Istana Amantubillah dan tanyakan jalan masuk dari sisi permukiman sebelum menuju situs.","Add the fort site to a heritage visit in Pulau Pedalaman. Start at Amantubillah Palace and ask which neighbourhood approach is open before heading to the site.","https://dikpora.mempawahkab.go.id/public/unduh/produkhukum/1735271197_b52c4957d2df5dd0c51c.pdf#page=4"],
+  ["makam-raja-mempawah","Kompleks Makam Raja-Raja Mempawah","Pulau Pedalaman, Mempawah","Singgah untuk mengenal sejarah kerajaan setelah berkunjung ke istana. Berjalan pelan di dalam kompleks dan beri ruang kepada peziarah.","Stop to learn about the kingdom after visiting the palace. Walk quietly through the burial grounds and give pilgrims room.","https://dikpora.mempawahkab.go.id/public/unduh/produkhukum/1735271197_b52c4957d2df5dd0c51c.pdf#page=4"],
 ].map(([slug, name, area, id, en, source, photo, operator]) => ({
   slug, name, area, id, en, source, photo, operator,
+  media: additionalPhotos[slug] ?? (photo?.startsWith(photos) ? { image: photo, source, credit: "Mempawah Tourism" } : undefined),
+  pin: placePins[slug],
   path: `/sekitar/${slug}`,
-  map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + " " + area)}`,
+  map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placePins[slug] ?? (name + " " + area))}`,
 }));
